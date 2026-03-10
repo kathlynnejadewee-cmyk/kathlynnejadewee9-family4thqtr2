@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Kalakalang Panlabas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fredoka:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#f7c7c7,#f4a9a9);
+margin:0;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+font-family:'Fredoka',sans-serif;
+margin-top:30px;
+color:#555;
+font-size:40px;
+}
+
+.container{
+width:60%;
+margin:40px auto;
+background:#f9d1d1;
+padding:40px;
+border-radius:35px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+}
+
+.image{
+position:fixed;
+width:170px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+animation:float 6s infinite ease-in-out;
+border:5px solid #FFD6D6;
+}
+
+.image img{
+width:100%;
+display:block;
+}
+
+.left{left:40px;top:150px;}
+.right{right:40px;top:150px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.left1{left:40px;top:120px;}
+.left2{left:40px;bottom:120px;}
+.right1{right:40px;top:120px;}
+.right2{right:40px;bottom:120px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.infoBox{
+width:250px;
+padding:18px;
+margin:15px;
+display:inline-block;
+background:#fbbaba;
+border-radius:20px;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+box-shadow:0 0 15px #f49797;
+transition:0.3s;
+animation:move 4s infinite ease-in-out;
+}
+
+.infoBox:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #f49797;
+}
+
+@keyframes move{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:65%;
+margin:5% auto;
+padding:25px;
+border-radius:20px;
+text-align:left;
+max-height:70%;
+overflow:auto;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+button{
+background:#555;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Kalakalang Panlabas</h1>
+
+<div class="image left">
+<img src="pan1.jpg">
+</div>
+
+<div class="image right">
+<img src="pan2.jpg">
+</div>
+<div class="container">
+<div id="boxes"></div>
+</div>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<br>
+<button onclick="extraPopup()">Extra Popup</button>
+</div>
+</div>
+
+<script>
+
+let topics=[
+{
+title:"Depinisyon",
+text:`Palitan ng produkto at serbisyo sa pagitan ng mga bansa.
+Ito ay nagaganap sapagkat walang bansa ang maaaring makatugon sa lahat ng kanyang pangangailangan ng walang tulong mula sa ibang bansa. 
+Bilateral: 2 bansa (hal. U.S at PH)
+Bloc: Organisasyon at 1 bansa (hal. APEC at PH)
+EKSPORT (Pagluluwas): pagpapadala ng mga produkto at serbisyo sa ibang bansa
+IMPORT (Pag-aangkat): pagbili ng kalakal mula sa ibang bansa`
+},
+{
+title:"Dahilan ng Kalakalang Panlabas",
+text:`Pagkakaiba ng Teknolohiya
+Pagkakaiba sa Pinagkukunang Yaman
+Pagkakaiba sa Panlasa
+Pagkakaiba sa Halaga ng Produksyon`
+},
+{
+title:"Patakarang Umaapekto sa Kalakalang Panlabas",
+text:`Taripa/Tariff: 
+Buwis sa mga produktong inaangkat
+Nagpapataas ng presyo at nagpapababa ng benta ng inaangkat ng produkto
+Nagpapataw ng mataas na taripa pang mapigil ang pagpasok ng dayuhang produktong kalaban ng lokal na produkto.
+
+Kota (Quota):
+Maaaring limitahan (kotahan) ang pagpasok ng mga kalabang produkto
+
+Subsidy:
+Tulong na ibinibigay ng gobyerno upang bumaba ang halaga ng produksyon ng mga lokal na produkto.`
+},
+{
+title:"Batayan ng Kalakalang Panlabas",
+text:`Absolute Advantage:
+Nakakalikha ng mas maraming bilang ng produkto gamit ang mas kaunting salik ng produksyon kumpara sa ibang bansa.
+
+Comparative Advantage:
+Ang bansa ay magkakaroon ng espesyalisasyon sa paglikha ng kalakal.
+Kapag kaya ng bansa gawin ang kalakal ng mas efficient kumpara sa ibang bansa.
+Hal. Cebu may comparative advantage sa pagluto ng Lechon`
+},
+{
+title:"Balance of Trade (BOT)",
+text:`Kalagayan ng kabayaran ng pagluluwas (export) at sa pag-aangkat (import).
+Trade Deficit: import > export
+Trade Surplus: import < export`
+},
+{
+title:"Kabutihan ng Pakikipagkalakalan",
+text:`Mas maraming produkto ang mapagpipilian sa pamilihan.
+Napapataas nito ang kalidad ng mga produkto na nabibili sa pamilihan
+Nagkakaroon ng pagkakaunawaan ang mamamayan ng bansang nakikipagkalakalan.
+Lumalawak ang pamilihan ng mga produkto sa bansa.`
+},
+{
+title:"Di-Kabutihan ng Pakikipagkalakalan",
+text:`Nagiging palaasa ang mga mamamayan sa produktong imported
+Hindi nalilinang ang pagkamalikhain ng mga mamamayan dahil umaasa na lamang sila sa mga produktong gawa sa ibang bansa
+Pagkawala ng sariling pagkakakilanlan bunga ng pagpasok ng dayuhang kultura sa lipunan`
+},
+{
+title:"Samahang Pandaigdigang Pang-ekonomiko",
+text:`World Trade Organization (WTO)
+Pinasinayaan at nabuo noong Enero 1, 1995
+Samahang namamahala sa pandaigdigang patakaran ng sistema ng kalakalan o global trading system sa pagitan ng mga kasaping estado o member states
+LAYUNIN
+Pagsusulong ng maayos na kalakalan sa pamamagitan ng pagpapababa ng hadlang sa kalakalan (trade barriers)
+Plataporma para sa negosasyon at tulong-teknikal sa developing countries.
+Paggamit ng trade sanction sa mga kasaping hindi sumusunod sa desisyon ng samahan
+
+Asia-Pacific Economic Council (APEC)
+Isulong ang kaunlarang pang-ekonomiya at katiwasayan sa rehiyong Asia-Pacific
+Itinatag noong Nobyembre 1989
+LAYUNIN
+Liberalisasyon ng pakikipagkalakalan at pamumuhunan
+Pagpapabilis at pagpapadali ng pagnenegosyo
+Pagtutulungang pang-ekonomiya at teknikal
+
+Association of Southeast Asian Nations (ASEAN)
+Paunlarin at isulong ang malayang kalakalan sa bawat kasapi ng ASEAN pati ang mga bansang dialogue partner nito.
+Itinatag noong August 8, 1967
+LAYUNIN
+Upang maging ganap ito, nabuo ang ASEAN Free Trade Area (AFTA) noong January 28, 1992, sa Singapore.
+Nakabatay sa Common Effective Preferential Tariff (CEPT) na nag-aalis ng taripa at quota para sa mas malayang daloy ng produkto sa ASEAN.`
+},
+{
+title:"Programang Nagtataguyod sa Kalakalang Panlabas",
+text:`Liberalisasyon sa Sektor ng Pagbabangko (R.A 7721)
+Pinapayagan ang dayuhang bangko na magtayo at magpatakbo ng sangay sa bansa.
+
+Foreign Trade Services Corps (FTSC)
+Nagtataguyod ng mga lokal na produkto sa pandaigdigang pamilihan sa pamamagitan ng iba't ibang estratehiya.
+
+Trade and Industry Information Center (TIIC)
+Nangangalap at nagpapalaganap ng datos at impormasyon tungkol sa ekonomiya, kalakalan, at industriya, pamahalaan, at kapakanan ng mamimili.
+
+Center for Industrial Competitiveness
+Naglulunsad ng mga programa at pagsasanay upang mapahusay ang kakayahan at produktibidad ng manggagawa.`
+},
+{
+title:"Karagdagang Impormasyon",
+text:`Liberalisasyon: pagtanggal ng kota at taripa sa pakikipagkalakalan.
+Deregulasyon: pagtanggal ng pakikialam ng pamahalaan sa panlabas na kalakalan.
+Dolyar: common currency sa pandaigdigang kalakalan.
+Pribatisasyon: pagbebenta ng pag-aari ng gobyerno sa mga pribadong kompanya.
+Balance of Payment: pandaigdigang batayan o sukatan para sa mga gawaing pang-ekonomiya.
+Dumping: pagdagsa ng mga sobrang kalakal ng isang mas malakas na bansa tungo sa mas mahinang bansa.
+Kota/Quota: ang takdang dami ng mga produkto na maaaring iluwas sa isang bansa.
+Balance of Payment: talaang nagpapakita ng transaksyon ng isang bansa sa iba't ibang bahagi ng mundo.`
+}
+];
+
+let container=document.getElementById("boxes");
+
+for(let i=0;i<topics.length;i++){
+let box=document.createElement("div");
+box.className="infoBox";
+box.innerText=topics[i].title;
+box.onclick=function(){
+openModal(topics[i].title,topics[i].text);
+};
+container.appendChild(box);
+}
+
+function openModal(title,text){
+document.getElementById("modal").style.display="block";
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalText").innerText=text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function extraPopup(){
+alert("Salamat sa pag-aaral tungkol sa Kalakalang Panlabas!");
+}
+
+</script>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

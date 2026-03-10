@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Intro to JavaScript Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; background: #8a65bc; color: #f0e6ff; text-align: center; }
+    button { padding: 10px 20px; font-size: 18px; border-radius: 8px; border: none; cursor: pointer; background: #b19cd9; color: #330066; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to JavaScript!</h1>
+  <p>Click the button to see a popup message.</p>
+
+  <button onclick="showPopup()">Show Popup</button>
+
+  <script>
+    // Function that shows an alert popup
+    function showPopup() {
+      alert("Hello! JavaScript is working.");
+    }
+  </script>
+</body>
+</html>

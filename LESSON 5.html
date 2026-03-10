@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Impormal na Sektor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fredoka:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#d3e7f8,#b7d9f7);
+margin:0;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+font-family:'Fredoka',sans-serif;
+margin-top:30px;
+color:#555;
+font-size:40px;
+}
+
+.container{
+width:60%;
+margin:40px auto;
+background:#cde6f9;
+padding:40px;
+border-radius:35px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+}
+
+.image{
+position:fixed;
+width:170px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+animation:float 6s infinite ease-in-out;
+border:5px solid #D6ECFF;
+}
+
+.image img{
+width:100%;
+display:block;
+}
+
+.left{left:40px;top:150px;}
+.right{right:40px;top:150px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.image img{
+width:100%;
+display:block;
+}
+
+.left{left:40px;top:150px;}
+.right{right:40px;top:150px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.left1{left:40px;top:120px;}
+.left2{left:40px;bottom:120px;}
+.right1{right:40px;top:120px;}
+.right2{right:40px;bottom:120px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.infoBox{
+width:240px;
+padding:18px;
+margin:15px;
+display:inline-block;
+background:#b2d7f5;
+border-radius:20px;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+box-shadow:0 0 15px #8bbce8;
+transition:0.3s;
+animation:move 4s infinite ease-in-out;
+}
+
+.infoBox:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #8bbce8;
+}
+
+@keyframes move{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:65%;
+margin:5% auto;
+padding:25px;
+border-radius:20px;
+text-align:left;
+max-height:70%;
+overflow:auto;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+button{
+background:#555;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Impormal na Sektor (Underground Economy)</h1>
+
+<div class="image left">
+<img src="imp1.jpg">
+</div>
+
+<div class="image right">
+<img src="imp2.jpg">
+</div>
+
+<div class="container">
+<div id="boxes"></div>
+</div>
+
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<br>
+<button onclick="extraPopup()">Extra Popup</button>
+</div>
+</div>
+
+<script>
+
+let topics=[
+{
+title:"Depinisyon",
+text:`Sektor ng ekonomiya na walang pormal o salat sa mga dokumentong kailangan sa pagsasagawa ng gawaing pang-ekonomiya.
+Ang kita ng sektor na ito ay HINDI naisasama sa kabuuang Gross Domestic Product (GDP) ng bansa.
+Paraan ng mamamayan upang magkaroon ng kabuhayan/dagdag kita sa tuwing panahon ng pangangailangan.
+Ito ay nagdudulot rin ng pagkakalikha ng mga produkto at serbisyong tutugon sa ating mga pangangailangan.
+Kilala rin sa tawag na Underground Economy.`
+},
+
+{
+title:"Halimbawa ng Mga Taong Kabilang sa Impormal na Sektor",
+text:`Nagtitinda sa kalsada
+Pedicab driver
+Karpintero
+Hindi rehistradong pampublikong sasakyan`
+},
+
+{
+title:"Katangian ng Impormal na Sektor",
+text:`Hindi nakarehistro sa pamahalaan
+Hindi nagbabayad ng buwis mula sa kinita
+Walang legal at pormal na balangkas mula sa pamahalaan para sa pagnenegosyo`
+},
+
+{
+title:"Iba’t Ibang Anyo ng Impormal na Sektor",
+text:`Mga gawaing maaaring isakatuparan lamang sa loob ng tahanan
+Mga gawaing pansibiko, pagkakawanggawa, at panrelihiyon
+Mga sari-sari stores, pagtitinda sa labas ng bahay o sidewalk, paglalako ng kalakal o serbisyo
+Ilegal na gawain tulad ng pagnanakaw, pagbebenta ng ilegal na gamot, piracy, at prostitusyon`
+},
+
+{
+title:"Kahalagahan ng Impormal na Sektor",
+text:`Sinasalo nito ang mga mamamayan na hindi makapasok bilang mga regular na empleyado sa isang kompanya.
+Nagbibigay ng pagkakataon sa maraming Pilipino na makapaghanapbuhay
+Nagsisilbing tagasalo ng mga mamamayang may mahigpit na pangangailangan
+Malaki ang naitutulong sa mga konsyumer ang mga kalakal at serbisyong mula sa impormal na sektor dahil sa MURA nitong halaga`
+},
+
+{
+title:"Dahilan kung Bakit Pumapasok sa Impormal na Sektor",
+text:`Makaligtas sa pagbabayad ng buwis sa pamahalaan
+Makaiwas sa masyadong mahaba at masalimuot na proseso ng pakikipagtransaksyon sa pamahalaan (bureaucratic red tape)
+Kawalan ng regulasyon mula sa pamahalaan na kung saan ang mga batas at programa ay hindi naitutupad nang maayos
+Makapaghanapbuhay nang hindi nangangailangan ng malaking kapital o puhunan
+Malabanan ang matinding kahirapan`
+},
+
+{
+title:"Epekto sa Ekonomiya ng Impormal na Sektor",
+text:`Pagbaba ng halaga ng nalilikom na buwis
+Banta sa kapakanan ng mga mamimili
+Paglaganap ng mga ilegal na gawain`
+},
+
+{
+title:"Mga Batas, Programa, at Patakarang Pang-ekonomiya",
+text:`Social Reform and Poverty Alleviation Act of 1997 (R.A 8425)
+Iahon sa kahirapan ang mga Pilipinong kabilang sa impormal na sektor
+Upang maisakatuparan ang mga probisyon ng batas na ito ay itinatag ang National Anti-Poverty Commission 
+
+Magna Carta of Women (R.A 9710)
+Inaalis ang lahat ng uri ng diskriminasyon laban sa kababaihan
+
+Philippine Labor Code (P.D 422)
+Pangunahing batas ng bansa para sa mga manggagawa na itinatag noong Mayo 1, 1974
+
+Technical Education and Skills Development Act of 1994 (R.A 7796)
+Layuning palakasin ang pakikiisa ng iba't ibang sektor upang mapabuti ang kasanayan at kalidad ng yamang tao sa bansa
+
+Social Security Act of 1997 (R.A 8282)
+Nagtatakda ng tungkulin ng estado na paunlarin at pangalagaan ang seguridad at kagalingang panlipunan ng mga manggagawa
+
+National Health Insurance Act of 1995 (R.A 7875)
+Nagtatag ng Philippine Health Insurance Corporation (PhilHealth) upang matiyak na may maayos at sistematikong kaseguruhang pangkalusugan ang lahat ng Pilipino`
+},
+
+{
+title:"Mga Programa para sa Mamamayan",
+text:`Dole Integrated Livelihood Program (DILP)
+Nagbibigay ng pagsasanay at tulong pangkabuhayan para sa sariling hanapbuhay
+
+Self-Employment Assistance Kaunlaran Program (SEA-K)
+Tumutulong sa mahihirap na pamilya sa pagsasanay at pagsisimula ng negosyo
+
+Integrated Services for Livelihood Advancement of the Fisherfolks (ISLA)
+Nagbibigay ng suporta sa pamamagitan ng pagsasanay at pagkakaloob ng kagamitan upang mapaunlad ang kanilang hanapbuhay
+
+Cash-For-Work Program (CWP)
+Pansamantalang kita para sa nasalanta, kapalit ng trabahong pang-rehabilitasyon
+
+Pantawid Pamilyang Pilipino Program (4Ps)
+Tulong-pinansyal sa pinakamahihirap na Pilipino kapalit ng pagsunod sa mga kondisyong pangkalusugan at pang-edukasyon ng kanilang pamilya`
+}
+];
+
+let container=document.getElementById("boxes");
+
+for(let i=0;i<topics.length;i++){
+let box=document.createElement("div");
+box.className="infoBox";
+box.innerText=topics[i].title;
+box.onclick=function(){
+openModal(topics[i].title,topics[i].text);
+};
+container.appendChild(box);
+}
+
+function openModal(title,text){
+document.getElementById("modal").style.display="block";
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalText").innerText=text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function extraPopup(){
+alert("Salamat sa pag-aaral tungkol sa Impormal na Sektor!");
+}
+
+</script>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

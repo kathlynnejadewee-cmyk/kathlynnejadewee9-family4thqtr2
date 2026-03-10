@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Variables & Math</title>
+  <style>
+    body { background: #7a52a1; color: #e3d9ff; font-family: Verdana, sans-serif; padding: 30px; max-width: 600px; margin: auto; }
+    h1 { text-align: center; }
+    p { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>Variables & Arithmetic</h1>
+  <p>Check the results of some math operations below:</p>
+
+  <script>
+    // Declare variables
+    var x = 10;
+    var y = 3;
+
+    // Perform operations
+    var sum = x + y;
+    var diff = x - y;
+    var product = x * y;
+    var quotient = x / y;
+    var remainder = x % y;
+
+    // Display results on the page
+    document.write("<p>" + x + " + " + y + " = " + sum + "</p>");
+    document.write("<p>" + x + " - " + y + " = " + diff + "</p>");
+    document.write("<p>" + x + " * " + y + " = " + product + "</p>");
+    document.write("<p>" + x + " / " + y + " = " + quotient.toFixed(2) + "</p>");
+    document.write("<p>" + x + " % " + y + " = " + remainder + "</p>");
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+font-family:Poppins;
+background:#fff9c4;
+}
+
+.section{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.events{
+background:#fff6a3;
+}
+
+.lessons{
+background:#fffbd6;
+}
+
+.card{
+padding:30px 60px;
+font-size:28px;
+border-radius:15px;
+background:white;
+box-shadow:0 0 20px #ffe082;
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+a{text-decoration:none;color:black;}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="section events">
+<a href="Events.html">
+<div class="card">Events</div>
+</a>
+</div>
+
+<div class="section lessons">
+<a href="6th.html">
+<div class="card">Lessons</div>
+</a>
+</div>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

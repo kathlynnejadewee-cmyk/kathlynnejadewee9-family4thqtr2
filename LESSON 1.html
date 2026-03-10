@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Pambansang Kaunlaran</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fredoka:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#fff8d6,#ffe99a);
+margin:0;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+font-family:'Fredoka',sans-serif;
+margin-top:30px;
+color:#8a6a00;
+font-size:40px;
+}
+
+.container{
+width:60%;
+margin:40px auto;
+background:#fffdf0;
+padding:40px;
+border-radius:35px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+}
+
+/* FLOATING PICTURES */
+
+.image{
+position:fixed;
+width:170px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+animation:float 6s infinite ease-in-out;
+border:5px solid #FFF6B3;
+}
+
+.image img{
+width:100%;
+display:block;
+}
+
+.left{left:40px;top:150px;}
+.right{right:40px;top:150px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.left1{left:40px;top:120px;}
+.left2{left:40px;bottom:120px;}
+.right1{right:40px;top:120px;}
+.right2{right:40px;bottom:120px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.infoBox{
+width:240px;
+padding:18px;
+margin:15px;
+display:inline-block;
+background:#ffe48a;
+border-radius:20px;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+box-shadow:0 0 15px #ffd34f;
+transition:0.3s;
+animation:move 4s infinite ease-in-out;
+}
+
+.infoBox:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #ffd34f;
+}
+
+@keyframes move{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:65%;
+margin:5% auto;
+padding:25px;
+border-radius:20px;
+text-align:left;
+max-height:70%;
+overflow:auto;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+button{
+background:#e6b800;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Pambansang Kaunlaran</h1>
+
+<body>
+
+<div class="image left">
+<img src="pam1.jpg">
+</div>
+
+<div class="image right">
+<img src="pam2.jpg">
+</div>
+
+<div class="container">
+<div id="boxes"></div>
+</div>
+
+<div id="modal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">✖</span>
+
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+
+<br>
+
+<button onclick="extraPopup()">Extra Popup</button>
+
+</div>
+</div>
+
+<script>
+
+let topics=[
+
+{
+title:"Pambansang Kaunlaran",
+text:`Ito ay tumutukoy sa pag-unlad ng ekonomiya ng isang bansa at sa pagtaas ng antas ng pamumuhay ng mga mamamayan.
+
+Hindi lamang ito nasusukat sa pagtaas ng kita ng bansa kundi pati sa pagbuti ng kalagayan ng mamamayan sa aspeto ng edukasyon, kalusugan, trabaho, at seguridad.
+
+Ang pambansang kaunlaran ay nangangahulugan ng pangmatagalang pag-unlad ng ekonomiya na nagdudulot ng mas maayos na kalidad ng buhay para sa lahat.`
+
+},
+
+{
+title:"Kaibahan ng Paglago at Pag-unlad",
+text:`Paglago ng Ekonomiya (Economic Growth)
+Tumutukoy sa pagtaas ng kabuuang produksyon ng mga produkto at serbisyo sa loob ng isang bansa sa isang takdang panahon.
+
+Ito ay karaniwang sinusukat gamit ang Gross Domestic Product (GDP).
+
+Pag-unlad ng Ekonomiya (Economic Development)
+Mas malawak ang kahulugan nito sapagkat hindi lamang ito tumutukoy sa paglago ng produksyon kundi pati na rin sa pagbuti ng kalidad ng buhay ng mga mamamayan tulad ng edukasyon, kalusugan, at pantay na distribusyon ng kita.`
+
+},
+
+{
+title:"Gross Domestic Product (GDP)",
+text:`Ang Gross Domestic Product ay ang kabuuang halaga ng lahat ng tapos na produkto at serbisyo na nalikha sa loob ng isang bansa sa loob ng isang takdang panahon.
+
+Ito ang pangunahing panukat sa paglago ng ekonomiya ng isang bansa.
+
+Kapag tumataas ang GDP, nangangahulugan ito na lumalaki ang produksyon ng ekonomiya.`
+
+},
+
+{
+title:"Gross National Income (GNI)",
+text:`Ang Gross National Income ay tumutukoy sa kabuuang kita ng mga mamamayan ng isang bansa, kabilang na ang kinikita nila sa loob at labas ng bansa.
+
+Mas malawak ito kaysa GDP sapagkat isinasaalang-alang nito ang kita ng mga mamamayan mula sa ibang bansa.`
+
+},
+
+{
+title:"Mga Salik ng Kaunlaran",
+text:`Likas na Yaman
+Mga yamang nagmumula sa kalikasan tulad ng lupa, tubig, mineral, at kagubatan.
+
+Yamang Tao
+Tumutukoy sa kakayahan, kasanayan, at kaalaman ng mga mamamayan.
+
+Kapital
+Mga makinarya, kagamitan, gusali, at pera na ginagamit sa produksyon.
+
+Teknolohiya
+Mga makabagong kagamitan at kaalaman na ginagamit upang mapabuti ang produksyon.`
+
+},
+
+{
+title:"Mga Hadlang sa Kaunlaran",
+text:`Kahirapan
+Kakulangan sa trabaho
+Korapsyon
+Hindi pantay na distribusyon ng kita
+Mababang antas ng edukasyon`
+
+},
+
+{
+title:"Papel ng Pamahalaan",
+text:`Ang pamahalaan ay may mahalagang papel sa pagpapaunlad ng ekonomiya ng bansa.
+
+Ito ay gumagawa ng mga patakaran, batas, at programa upang mapabuti ang kalagayan ng ekonomiya at matulungan ang mga mamamayan.`
+
+}
+
+];
+
+let container=document.getElementById("boxes");
+
+for(let i=0;i<topics.length;i++){
+
+let box=document.createElement("div");
+
+box.className="infoBox";
+box.innerText=topics[i].title;
+
+box.onclick=function(){
+openModal(topics[i].title,topics[i].text);
+};
+
+container.appendChild(box);
+
+}
+
+function openModal(title,text){
+document.getElementById("modal").style.display="block";
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalText").innerText=text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function extraPopup(){
+alert("Salamat sa pag-aaral tungkol sa Pambansang Kaunlaran!");
+}
+
+
+</script>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

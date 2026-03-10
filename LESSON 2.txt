@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Aralin 2: Agrikultura</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fredoka:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+margin:0;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+font-family:'Fredoka',sans-serif;
+margin-top:30px;
+color:#2e7d32;
+font-size:40px;
+}
+
+.container{
+width:60%;
+margin:40px auto;
+background:#f1fff3;
+padding:40px;
+border-radius:35px;
+box-shadow:0 0 25px rgba(0,0,0,0.12);
+}
+
+/* FLOATING PICTURES */
+
+.image{
+position:fixed;
+width:170px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+animation:float 6s infinite ease-in-out;
+border:5px solid #CFF7D3;
+}
+
+.image img{
+width:100%;
+display:block;
+}
+
+.left{left:40px;top:150px;}
+.right{right:40px;top:150px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+/* CLICKABLE BOXES */
+
+.infoBox{
+width:230px;
+padding:18px;
+margin:15px;
+display:inline-block;
+background:#b9f6ca;
+border-radius:20px;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+box-shadow:0 0 12px #81c784;
+transition:0.3s;
+animation:move 4s infinite ease-in-out;
+}
+
+.infoBox:hover{
+transform:scale(1.05);
+box-shadow:0 0 22px #66bb6a;
+}
+
+@keyframes move{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:60%;
+margin:5% auto;
+padding:25px;
+border-radius:20px;
+text-align:left;
+max-height:70%;
+overflow:auto;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+button{
+background:#a5d6a7;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Aralin 2: Agrikultura</h1>
+
+<!-- TWO PICTURES -->
+
+<body>
+
+<div class="image left">
+<img src="agr1.jpg">
+</div>
+
+<div class="image right">
+<img src="agr2.jpg">
+</div>
+
+<div class="container">
+<div id="boxes"></div>
+</div>
+
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<br>
+<button onclick="extraPopup()">Extra Popup</button>
+</div>
+</div>
+
+<script>
+
+let topics=[
+
+{
+title:"Agrikultura",
+text:`Isang agham at sining na may kinalaman sa pagpaparami ng mga hayop at mga tanim o halaman. Ito’y may kaugnayan sa lahat ng gawain na sangkot ang mga hayop at halaman.
+
+Ager - “Lupa”
+Cultura - “Paglilinang”`
+},
+
+{
+title:"Mga Gawaing Sektor ng Agrikultura",
+text:`• Pagsasaka
+• Pangingisda
+• Paghahayupan
+• Paggugubat / Pagtotroso`
+},
+
+{
+title:"Gampanin ng Pagsasaka",
+text:`Maraming mga pangunahing pananim ang bansa tulad ng:
+
+• Palay
+• Mais
+• Niyog
+• Tubo
+• Saging
+• Pinya
+• Kape
+• Mangga
+• Tabako
+• Abaka
+
+Tinatayang umabot ng ₱797.731 bilyon ang kabuuang kita mula sa pagsasaka. Ito’y nagmula sa mga produktong palay, mais, at iba pang pangunahing pananim ng Pilipinas.`
+},
+
+{
+title:"Gampanin ng Paghahayupan",
+text:`Ang sangay ng agrikultura na may kinalaman sa mga hayop na itinaas para sa:
+
+• Karne
+• Hibla
+• Gatas
+• Itlog
+• Iba pang mga produkto
+
+Kasama rito ang pang-araw-araw na pangangalaga, pagpili ng pag-aanak, at pagpapalaki ng mga hayop.`
+},
+
+{
+title:"Gampanin ng Pangingisda",
+text:`Itinuturing ang Pilipinas bilang isa sa mga pinakamalaking tagatustos ng isda sa buong mundo.
+
+Ang pangingisda ay nauuri sa tatlo:
+
+• Komersiyal
+• Munisipal
+• Aquaculture
+
+Bahagi rin ng gawaing pangingisda ang panghuhuli ng hipon, sugpo, at pag-aalaga ng mga damong dagat na ginagamit sa paggawa ng gulaman.`
+},
+
+{
+title:"Gampanin ng Paggugubat",
+text:`Mga produktong nagmumula sa kagubatan:
+
+• Plywood
+• Tabla
+• Troso
+• Veneer`
+},
+
+{
+title:"Kahalagahan ng Agrikultura",
+text:`• Nagpapasok ng dolyar sa ating bansa.
+• Pinagkukunan ng sobrang manggagawa patungo sa ibang sektor ng ekonomiya.
+• Nagkakaloob ng trabaho sa maraming Pilipino.
+• Ito’y pinagmumulan ng pagkain.
+• Pinagkukunan ng hilaw na materyales na ginagamit ng industriya upang makabuo ng panibagong produkto.`
+},
+
+{
+title:"Suliranin ng Agrikultura",
+text:`Pagsasaka:
+• Paliit ng lupa ng sakahan
+• Paggamit ng bagong makateknolohiya
+• Kakulangan sa mga pasilidad at imprastraktura sa kabukiran
+• Kakulangan ng suporta mula sa iba pang sektor
+• Pagbibigay prayoridad sa sektor ng industriya
+• Pagdagsa ng dayuhang kalakal
+• Climate change
+
+Pangingisda:
+• Kahirapan sa hanay ng mga mangingisda
+• Mapanirang operasyon ng pangingisda (Hal: Dynamite Fishing)
+
+Paghahayupan:
+• Mga peste o sakit
+
+Paggugubat:
+• Mabilis na pagkaubos ng likas na yaman`
+},
+
+{
+title:"Mga Patakaran at Programa",
+text:`Panahon na Hindi Nasakop ang Pilipinas:
+Ang mga sinaunang Pilipino ay nakakapag-may-ari ng lupa sa pamamagitan ng pagiging unang nagtayo ng bahay. Wala pang titulo noon at ang batayan lamang ay ang salita ng bawat isa bilang paggalang.
+
+Panahon ng Kastila:
+Encomienda System – Lupang gantimpala sa mga matapat na naglilingkod sa hari ng Espanya.
+
+Panahon ng Amerikano:
+• Public Land Act ng 1902
+• Land Registration Act ng 1902 (Torrens System)
+• Batas Republika 1160 – National Resettlement and Rehabilitation Administration (NARRA)
+
+Panahon ng Kasarinlan:
+• Agricultural Land Reform Code of 1963
+• Presidential Decree 2 (1972)
+• Presidential Decree 27
+• Republic Act 6657 – Comprehensive Agrarian Reform Law (CARL)`
+},
+
+{
+title:"Mga Programang Suporta",
+text:`Mga layunin batay sa CARP 2003:
+
+• Pagtatayo ng bahay-ugnayan para sa mga magsasaka
+• Pagtatayo ng gulayan para sa mga magsasaka
+• Agrarian Reform Scholarship Program
+• KALAHI Agrarian Reform Zones
+
+Pangingisda:
+• Fishery Research
+• Philippine Fisheries Code of 1998
+
+Paggugubat:
+• CLASP
+• NIPAS
+• Sustainable Forest Management Strategy (SFMS)`
+}
+
+];
+
+let container=document.getElementById("boxes");
+
+for(let i=0;i<topics.length;i++){
+
+let box=document.createElement("div");
+
+box.className="infoBox";
+box.innerText=topics[i].title;
+
+box.onclick=function(){
+openModal(topics[i].title,topics[i].text);
+};
+
+container.appendChild(box);
+
+}
+
+function openModal(title,text){
+document.getElementById("modal").style.display="block";
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalText").innerText=text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function extraPopup(){
+alert("Salamat sa pag-aaral tungkol sa Agrikultura!");
+}
+
+</script>
+
+</body>
+</html>

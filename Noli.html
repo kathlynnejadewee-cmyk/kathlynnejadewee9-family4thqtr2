@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Noli Me Tangere</title>
+
+<!-- Vintage fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Libre+Baskerville&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    background:#5a3e2b;
+    background:linear-gradient(#5a3e2b,#3b2618);
+    color:#f5e6c8;
+    font-family:'Libre Baskerville', serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.container{
+    background:#6b4a33;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 0 30px rgba(0,0,0,0.6);
+    max-width:900px;
+}
+
+h1{
+    font-family:'Cinzel', serif;
+    font-size:42px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+video{
+    width:100%;
+    border:6px solid #3b2618;
+    border-radius:10px;
+    box-shadow:0 0 20px black;
+}
+
+.back{
+    display:inline-block;
+    margin-top:25px;
+    padding:10px 20px;
+    background:#3b2618;
+    color:#f5e6c8;
+    text-decoration:none;
+    border-radius:6px;
+    font-family:'Cinzel', serif;
+}
+
+.back:hover{
+    background:#2a1a10;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Noli Me Tangere</h1>
+
+<video controls>
+<source src="noli.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+
+<br>
+
+<a href="index.html" class="back">Back</a>
+
+</div>
+
+</body>
+</html>

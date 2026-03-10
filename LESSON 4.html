@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Paglilingkod</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Fredoka:wght@500&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+font-family:'Quicksand',sans-serif;
+background:linear-gradient(135deg,#e6d7f5,#d8b9f0);
+margin:0;
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+font-family:'Fredoka',sans-serif;
+margin-top:30px;
+color:#555;
+font-size:40px;
+}
+
+.container{
+width:60%;
+margin:40px auto;
+background:#e8d8f5;
+padding:40px;
+border-radius:35px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+}
+
+.image{
+position:fixed;
+width:170px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+animation:float 6s infinite ease-in-out;
+border:5px solid #E6D5FF;
+}
+
+.image img{
+width:100%;
+display:block;
+}
+
+.left{left:40px;top:150px;}
+.right{right:40px;top:150px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.left1{left:40px;top:120px;}
+.left2{left:40px;bottom:120px;}
+.right1{right:40px;top:120px;}
+.right2{right:40px;bottom:120px;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+.infoBox{
+width:240px;
+padding:18px;
+margin:15px;
+display:inline-block;
+background:#d9c6f0;
+border-radius:20px;
+cursor:pointer;
+font-family:'Poppins',sans-serif;
+font-weight:600;
+box-shadow:0 0 15px #bfb0e6;
+transition:0.3s;
+animation:move 4s infinite ease-in-out;
+}
+
+.infoBox:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px #bfb0e6;
+}
+
+@keyframes move{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:65%;
+margin:5% auto;
+padding:25px;
+border-radius:20px;
+text-align:left;
+max-height:70%;
+overflow:auto;
+}
+
+.close{
+float:right;
+font-size:25px;
+cursor:pointer;
+}
+
+button{
+background:#777;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Paglilingkod (Tersaryong Sektor)</h1>
+
+<div class="image left">
+<img src="pag1.jpg">
+</div>
+
+<div class="image right">
+<img src="pag2.jpg">
+</div>
+
+<div class="container">
+<div id="boxes"></div>
+</div>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<br>
+<button onclick="extraPopup()">Extra Popup</button>
+</div>
+</div>
+
+<script>
+
+let topics=[
+{
+title:"Depinisyon",
+text:`Ang umaalalay sa buong yugto ng produksyon, distribusyon, kalakalan, at pagkonsumo ng mga produkto sa loob o labas ng bansa.
+Kilala rin ito bilang tersarya o ikatlong sektor ng ekonomiya matapos ang agrikultura at industriya.`
+},
+
+{
+title:"Pormal na Sektor sa Ilalim ng Paglilingkod",
+text:`Transportasyon, komunikasyon, at mga imbakan
+Mga serbisyong pampublikong sasakyan, mga paglilingkod ng telepono at mga pinapaupahang bodega.
+
+Kalakalan
+Pagpapalitan ng iba’t-ibang produkto at serbisyo.
+
+Pananalapi
+Serbisyong may kinalaman sa bangko, insurance, at pamumuhunan.
+Nagbibigay ng tulong pinansyal gaya ng mga bangko, bahay-sanglaan, atbp.
+
+Paupahang bahay at Real Estate
+Mga paupahan tulad ng mga apartment, mga developer ng subdivision, town house, at condominium.
+
+Paglilingkod ng Pampribado
+Lahat ng mga paglilingkod na nagmumula sa pribadong sektor ay kabilang dito.
+
+Paglilingkod ng Pampubliko
+Lahat ng paglilingkod na ipinagkakaloob ng pamahalaan.`
+},
+
+{
+title:"Mga Ahensiyang Tumulong sa Sektor ng Paglilingkod",
+text:`Department of Labor and Employment (DOLE)
+Pangangalaga sa kapakanan ng mga manggagawang Pilipino, pagtataguyod ng maayos na oportunidad sa trabaho, at regulasyon ng mga patakaran sa paggawa sa bansa.
+
+Overseas Workers Welfare Administration (OWWA)
+Tumitingin sa kapakanan ng mga Overseas Filipino Workers
+
+Philippine Overseas Employment Administration (POEA)
+Isulong at paunlarin ang mga programa ukol sa paghahanapbuhay sa ibayong-dagat at pangalagaan ang kapakanan ng mga OFW.
+Itinatag sa bisa ng Executive Order 797 (1982)
+
+Technical Education and Skills Development Authority (TESDA)
+Hikayatin ang buong partisipasyon ng industriya, paggawa, mga lokal na pamahalaan, at mga institusyong teknikal at bokasyonal upang sanayin at paunlarin ang kasanayan ng mga manggagawa sa bansa.
+Itinatag sa bisa ng R.A. 7796 (1994)
+
+Professional Regulation Commission (PRC)
+Nangangasiwa at sumusubaybay sa gawain ng mga manggagawang propesyonal upang matiyak ang kahusayan sa paghahatid ng mga serbisyong propesyonal sa bansa.
+
+Commission on Higher Education (CHED)
+Nangangasiwa sa gawain ng mga pamantasan at kolehiyo sa bansa upang maitaas ang kalidad ng edukasyon sa mataas na antas.`
+},
+
+{
+title:"Mga Batas na Nangangalaga sa Karapatan ng Manggagawa",
+text:`Artikulo 94 - Holiday Pay
+Tumutukoy sa bayad ng isang manggagawa na katumbas ng isang araw na sahod kahit hindi pumasok sa araw ng pista opisyal.
+
+Republic Act 6727 - Wage Rationalization Act
+Nagsaad ng mga mandato para sa pagsasaayos ng pinakamababang pasahod o minimum wage
+
+Artikulo 91-93 - Premium Pay
+Karagdagang bayad sa manggagawa sa loob ng walong oras na trabaho sa araw ng pahinga at special days
+
+Artikulo 87 - Overtime Pay
+Karagdagang bayad sa pagtatrabaho na lampas sa 8 oras sa isang araw
+
+Artikulo 86 - Night Shift Differential
+Karagdagang bayad sa pagtatrabaho sa gabi na hindi bababa sa 10% ng kanyang regular na sahod sa bawat oras na ipinagtrabaho sa pagitan ng 10PM - 6AM.
+
+Artikulo 96 - Service Charges
+Lahat ng manggagawa sa isang establishment na kumokolekta ng service charges ay may karapatan sa isang pantay o tamang bahagi sa 85% na kabuuang koleksiyon
+
+Artikulo 95 - Service Incentive Leave
+Bawat manggagawa na naglilingkod nang hindi kukulangin sa isang taon ay dapat magkaroon ng karapatan sa taunang service incentive leave ng limang araw na may bayad
+
+Republic Act 1161 - Maternity Leave
+Ang bawat nagdadalang-taong manggagawa na nagtratrabaho sa pribadong sektor, kasal man o hindi, ay makakatanggap ng maternity leave.
+Kasama ito sa benepisyong katumbas ng isang 100% na humigit kumulang na araw ng sahod ng manggagawa na nakapaloob sa batas
+
+Republic Act 8972 - Paternity Leave para sa mga solong magulang 
+Ipinagkaloob sa sinumang solong magulang o indibidwal na napag-iwanan ng responsibilidad ng pagiging magulang
+
+Republic Act 8187 - Paternity Leave
+Maaaring magamit ng empleyadong lalaki sa unang apat na araw mula nang manganak ang legal na asawa na kaniyang kapisan
+Pakikipagpisan: obligasyon ng asawang babae at asawang lalaki na magsama sa isang bubong
+
+Presidential Decree 851 - Thirteenth Month Pay
+Nagbibigay sa mga empleyado nang hindi lalagpas ng ika-24 ng Disyembre bawat taon.
+
+Presidential Decree 626 - Benepisyo sa Employees Compensation Program
+Isang compensation package sa mga manggagawa sa pampubliko at pambribadong sektor sakaling may kaganapang pagkakasakit na may kaugnayan sa trabaho`
+},
+
+{
+title:"Kahalagahan ng Sektor ng Paglilingkod",
+text:`Tinitiyak na makakarating sa mga mamimili ang mga produkto mula sa mga sakahan o pagawaan.
+Nagbibigay ng trabaho sa mga mamamayan.
+Tinitiyak ang maayos na pag-iimbak, pagtitinda ng kalakal at iba pa.
+Nagpapataas ng GDP ng bansa.
+Nagpapasok ng dolyar sa bansa.`
+},
+
+{
+title:"Karagdagang Impormasyon",
+text:`Article 13, Section 3: KATARUNGANG PANLIPUNAN AT MGA KARAPATANG PANTAO SA PAGGAWA — dapat magkaloob ang estado ng lubos na proteksyon sa paggawa, lokal at sa ibang bansa, organisado at di-organisado, at dapat itaguyod ang puspusang empleyo at pantay na mga pagkakataon sa trabaho at para sa lahat
+
+Handbook Workers Statutory Monetary Benefits ay nagsilbing gabay at dagdag kaalaman tungkol sa umiiral na batas sa larangan ng paggawa. Dito ilalim ang mga batas na nangangalaga sa karapatan ng manggagawa.
+
+Papel ng Sektor ng Paglilingkod
+Nagkakaloob ng lakas-paggawa, kasanayan, kaalaman, at serbisyo para sa kaunlarang pang-ekonomiya
+
+Karl Marx: ang mga manggagawa ang tunay na prodyuser ng bansa
+
+Kontraktuwalisasyon: ang isang manggagawa ay nakatali sa kontrata na mayroon siyang trabaho sa loob ng 5 buwan lamang. kapag natapos na ang kontrata, kinakailangan niya nang umalis sa pinagtatrabahuhan
+
+Brain Drain: pagkaubos ng mga manggagawa patungo sa ibang bansa
+
+8 oras ang regular working hours`
+}
+
+];
+
+let container=document.getElementById("boxes");
+
+for(let i=0;i<topics.length;i++){
+let box=document.createElement("div");
+box.className="infoBox";
+box.innerText=topics[i].title;
+box.onclick=function(){
+openModal(topics[i].title,topics[i].text);
+};
+container.appendChild(box);
+}
+
+function openModal(title,text){
+document.getElementById("modal").style.display="block";
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalText").innerText=text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function extraPopup(){
+alert("Salamat sa pag-aaral tungkol sa Sektor ng Paglilingkod!");
+}
+
+</script>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

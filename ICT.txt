@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JavaScript Lessons Summary</title>
+<!-- Google Fonts for a more complex, aesthetic look -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Raleway:wght@500&family=Pacifico&display=swap" />
+<style>
+  body {
+    background-color: #f3e5f5; /* Pastel purple background */
+    font-family: 'Raleway', sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #4a148c;
+    font-family: 'Pacifico', cursive;
+    font-size: 3em;
+    margin-bottom: 30px;
+  }
+
+  .lesson {
+    background-color: #e1bee7; /* Lighter pastel purple */
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 90%;
+    box-shadow: 0 0 30px #7b1fa2, inset 0 0 20px #7b1fa2;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    animation: floatGlow 4s ease-in-out infinite;
+  }
+
+  /* Floating and glowing animation */
+  @keyframes floatGlow {
+    0%, 100% {
+      transform: translateY(0px);
+      box-shadow: 0 0 25px #7b1fa2, inset 0 0 20px #7b1fa2;
+    }
+    50% {
+      transform: translateY(-15px);
+      box-shadow: 0 0 50px #7b1fa2, inset 0 0 30px #7b1fa2;
+    }
+  }
+
+  /* Hover effect for interactivity */
+  .lesson:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px #9c27b0, inset 0 0 30px #9c27b0;
+    background-color: #d1c4e9;
+  }
+
+  /* Active (pressed) effect */
+  .lesson:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 20px #9c27b0, inset 0 0 15px #9c27b0;
+  }
+
+  h2 {
+    text-align: center;
+    color: #6a1b9a;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+  }
+
+  p {
+    line-height: 1.6;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<h1>JavaScript Lessons Summary</h1>
+
+<!-- Lesson 1 -->
+<div class="lesson" onclick="alert('Lesson 1: Events & Pop-up Boxes')">
+  <h2>Lesson 1: Events & Pop-up Boxes</h2>
+  <p>Events in JavaScript are actions triggered by user interactions like clicks, key presses, or page loads. Event handlers are used to call functions at the right moments, ensuring proper responses to these actions. Pop-up boxes such as alerts, prompts, and confirms provide interactive messages, data input, and user verification.</p>
+  <p>For example, alert boxes display warnings, prompt boxes ask for user input, and confirm boxes verify actions. These pop-ups are essential for user communication and validation before proceeding. They enhance interactivity by providing immediate feedback or data collection prompts.</p>
+</div>
+
+<!-- Lesson 2 -->
+<div class="lesson" onclick="alert('Lesson 2: Conditions, Controls, Loops')">
+  <h2>Lesson 2: Conditions, Controls, Loops</h2>
+  <p>Conditional statements like if, else, and switch allow JavaScript to perform different actions based on specific conditions. Loops such as for, while, and do-while enable repetitive execution of code blocks until conditions are met. These control structures are vital for dynamic and responsive programming logic.</p>
+  <p>Nested if statements check multiple conditions hierarchically, while switch statements simplify multiple options. Loops help automate repetitive tasks, making code efficient and manageable. Mastering these controls is fundamental for creating complex, interactive web applications.</p>
+</div>
+
+<!-- Lesson 3 -->
+<div class="lesson" onclick="alert('Lesson 3: Functions')">
+  <h2>Lesson 3: Functions</h2>
+  <p>Functions are self-contained blocks of code designed to perform specific tasks when called. They help reduce code repetition by allowing reuse and modularization of logic. Functions can accept parameters and return values, making them versatile tools for programming.</p>
+  <p>Defining functions in JavaScript involves using the keyword "function" followed by the name and parentheses for arguments. They can be invoked anywhere in the code, and using return statements allows functions to output results. Proper use of functions improves code clarity and maintainability.</p>
+</div>
+
+<!-- Lesson 4 -->
+<div class="lesson" onclick="alert('Lesson 4: Loops')">
+  <h2>Lesson 4: Loops</h2>
+  <p>Loops in JavaScript, such as for, while, and do-while, enable repetitive execution of code blocks based on conditions. The for loop is used when the number of iterations is known, while while and do-while are suited for conditions that depend on runtime checks. Break and continue statements control the flow within loops for more precise execution.</p>
+  <p>Loops are essential for processing arrays, handling repetitive tasks, and managing dynamic data. The for-in loop iterates over object properties, offering flexibility in object manipulation. Understanding loops allows developers to write efficient, concise code for complex operations.</p>
+</div>
+
+<!-- Lesson 5 -->
+<div class="lesson" onclick="alert('Lesson 5: Strings, Arrays, Data & Math Objects')">
+  <h2>Lesson 5: Strings, Arrays, Data & Math Objects</h2>
+  <p>Strings in JavaScript are objects with properties like length and methods such as replace, slice, and split, used to manipulate text. Arrays are collections of data stored with indices, and they come with methods like push, pop, and splice for data management. These objects are fundamental for handling and transforming data within scripts.</p>
+  <p>JavaScript also provides Date objects to manage dates and times, with methods for extracting and formatting date components. Math objects offer mathematical functions like random, round, and sqrt, essential for calculations. Mastering these objects enhances data processing and computational capabilities in web development.</p>
+</div>
+
+<!-- Lesson 6 -->
+<div class="lesson" onclick="alert('Lesson 6: Timing & Math Objects')">
+  <h2>Lesson 6: Timing & Math Objects</h2>
+  <p>JavaScript's timing functions, such as setTimeout and clearTimeout, allow code to execute after a specified delay, useful for animations and timed events. The Math object provides constants and functions for complex mathematical operations, like calculating powers, logarithms, and generating random numbers. These tools are crucial for creating dynamic, interactive, and computationally intensive web applications.</p>
+  <p>Using setTimeout, developers can schedule tasks, while clearTimeout cancels scheduled actions. Math methods like round, floor, and random facilitate precise calculations and simulations. Mastery of timing and math objects enables the development of sophisticated, real-time features on websites.</p>
+</div>
+
+</body>
+</html>

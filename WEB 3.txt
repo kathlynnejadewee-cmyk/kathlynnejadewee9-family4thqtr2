@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Function Demo</title>
+  <style>
+    body { background: #8a65bc; color: #f0e6ff; font-family: 'Courier New', monospace; padding: 30px; max-width: 600px; margin: auto; text-align: center; }
+    input, button { font-size: 16px; padding: 8px; border-radius: 6px; border: none; margin-top: 10px; }
+    button { cursor: pointer; background: #b19cd9; color: #330066; }
+    p { margin-top: 20px; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Square Calculator</h1>
+  <p>Enter a number to see its square divided by 2.</p>
+
+  <input type="number" id="numberInput" placeholder="Type a number" />
+  <br />
+  <button onclick="calculate()">Calculate</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Function to square a number and divide by 2
+    function squareDivideByTwo(x) {
+      return (x * x) / 2;
+    }
+
+    function calculate() {
+      var input = document.getElementById("numberInput").value;
+      if (input === "") {
+        alert("Please enter a number!");
+        return;
+      }
+      var num = parseFloat(input);
+      var result = squareDivideByTwo(num);
+      document.getElementById("result").textContent = "Result: " + result;
+    }
+  </script>
+</body>
+</html>

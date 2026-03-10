@@ -1,0 +1,91 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+grid-template-rows:1fr 1fr;
+font-family:Poppins;
+}
+
+.section{
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.noli{background:#caffd8;}
+.ict{background:#d9ffe5;}
+.events{background:#eafff2;}
+.ap{background:#f2fff7;}
+
+.card{
+padding:25px 50px;
+font-size:24px;
+border-radius:15px;
+background:white;
+box-shadow:0 0 20px #7cffb2;
+animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+a{text-decoration:none;color:black;}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="section noli">
+<a href="https://drive.google.com/file/d/1S_AuxlT-YRXd7fa8oveV1gddOMZrWzBi/view?fbclid=IwY2xjawQdA5ZleHRuA2FlbQIxMABicmlkETFXT0ZiV09oOUJMdFdLeTZac3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHon4nHHZcaX7GPsUBbZiwX9-i1iMYGSEU_QjVYCHKdthLjujppAjLvD-rhUP_aem_MZGv6BNjlEw2vTur0QPXkA">
+<div class="card">Noli Me Tangere</div>
+</a>
+</div>
+
+<div class="section ict">
+<a href="ICT.html">
+<div class="card">ICT Lessons</div>
+</a>
+</div>
+
+<div class="section events">
+<a href="Events2.html">
+<div class="card">Events</div>
+</a>
+</div>
+
+<div class="section ap">
+<a href="5TH.html">
+<div class="card">AP Lessons</div>
+</a>
+</div>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

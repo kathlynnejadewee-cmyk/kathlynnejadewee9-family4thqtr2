@@ -1,0 +1,321 @@
+
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤎 Events Reflection 🤎</title>
+
+<style>
+body {
+  font-family:"Comic Sans MS","Poppins",sans-serif;
+  background: linear-gradient(to right,#f5e6da,#e6d3c3);
+  color:#4a2f21;
+  margin:0;
+  padding:30px;
+}
+
+/* title */
+h1 {
+  text-align:center;
+  font-size:42px;
+  background:#d8bfa7;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(120,80,50,0.35);
+  animation: floatTitle 5s ease-in-out infinite;
+  margin-bottom:50px;
+}
+
+/* sections/cards */
+section {
+  background:#fff7f0;
+  border-radius:20px;
+  box-shadow:0 6px 15px rgba(120,80,50,0.25);
+  margin:40px auto;
+  padding:25px 30px;
+  max-width:900px;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+section:nth-child(2){animation-delay:0s;}
+section:nth-child(3){animation-delay:1s;}
+section:nth-child(4){animation-delay:2s;}
+
+h2 {
+  background:#a67c63;
+  color:white;
+  text-align:center;
+  border-radius:15px;
+  padding:12px;
+  font-size:30px;
+  margin-bottom:20px;
+}
+
+/* images container */
+.images {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+/* glowing floating images */
+.images img {
+  width:250px;
+  height:180px;
+  object-fit:cover;
+  border-radius:15px;
+
+  box-shadow:
+  0 0 15px rgba(255,255,255,0.6),
+  0 0 25px rgba(200,160,130,0.5),
+  0 0 40px rgba(180,120,90,0.4);
+
+  transition: all .35s ease;
+
+  animation: floatImage 6s ease-in-out infinite;
+}
+
+/* second image floats slightly differently */
+.images img:nth-child(2){
+  animation-delay:1.5s;
+}
+
+/* hover effect */
+.images img:hover {
+  transform:scale(1.1) rotate(1deg);
+  box-shadow:
+  0 0 20px white,
+  0 0 35px #e6cdb7,
+  0 0 55px #caa78d;
+}
+
+/* buttons */
+.questions {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.question-btn {
+  background:#e2cbb7;
+  border:none;
+  border-radius:12px;
+  color:#4a2f21;
+  font-size:17px;
+  padding:12px 18px;
+  cursor:pointer;
+  box-shadow:0 3px 8px rgba(120,80,50,0.4);
+  transition:.3s;
+}
+
+.question-btn:hover {
+  background:#c8a98e;
+  color:white;
+  transform:scale(1.05);
+}
+
+/* popup */
+.popup-overlay {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:rgba(74,47,33,0.75);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  visibility:hidden;
+  opacity:0;
+  transition:.3s;
+}
+
+.popup-overlay.active {
+  visibility:visible;
+  opacity:1;
+}
+
+.popup-content {
+  background:#fff7f0;
+  color:#4a2f21;
+  border-radius:20px;
+  padding:25px 30px;
+  max-width:600px;
+  text-align:left;
+  box-shadow:0 8px 25px rgba(120,80,50,0.5);
+  position:relative;
+  font-size:18px;
+  line-height:1.5;
+}
+
+.popup-close {
+  position:absolute;
+  top:15px;
+  right:18px;
+  background:#a67c63;
+  border:none;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  color:white;
+  font-weight:bold;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* animations */
+
+@keyframes floatCard {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-10px)}
+}
+
+@keyframes floatTitle {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-8px)}
+}
+
+@keyframes floatImage {
+  0%,100% {transform:translateY(0px);}
+  50% {transform:translateY(-12px);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🤎 Events Reflection 🤎</h1>
+
+<!-- Miting de Avance -->
+<section>
+<h2>🗳️ Miting de Avance</h2>
+<div class="images">
+<img src="miting1.jpg">
+<img src="miting2.jpg">
+</div>
+
+<div class="questions">
+<button class="question-btn" data-event="miting" data-q="q1">Important lesson</button>
+<button class="question-btn" data-event="miting" data-q="q2">Real life application</button>
+<button class="question-btn" data-event="miting" data-q="q3">Participation</button>
+<button class="question-btn" data-event="miting" data-q="q4">How I would teach it</button>
+<button class="question-btn" data-event="miting" data-q="q5">Importance of event</button>
+</div>
+</section>
+
+<!-- Folk Dance -->
+<section>
+<h2>💃 Folk Dance</h2>
+<div class="images">
+<img src="folk1.jpg">
+<img src="folk2.jpg">
+</div>
+
+<div class="questions">
+<button class="question-btn" data-event="folk" data-q="q1">Important lesson</button>
+<button class="question-btn" data-event="folk" data-q="q2">Real life application</button>
+<button class="question-btn" data-event="folk" data-q="q3">Participation</button>
+<button class="question-btn" data-event="folk" data-q="q4">How I would teach it</button>
+<button class="question-btn" data-event="folk" data-q="q5">Importance of event</button>
+</div>
+</section>
+
+<!-- Street Dance -->
+<section>
+<h2>🕺 Street Dance</h2>
+<div class="images">
+<img src="street1.jpg">
+<img src="street2.jpg">
+</div>
+
+<div class="questions">
+<button class="question-btn" data-event="street" data-q="q1">Important lesson</button>
+<button class="question-btn" data-event="street" data-q="q2">Real life application</button>
+<button class="question-btn" data-event="street" data-q="q3">Participation</button>
+<button class="question-btn" data-event="street" data-q="q4">How I would teach it</button>
+<button class="question-btn" data-event="street" data-q="q5">Importance of event</button>
+</div>
+</section>
+
+<!-- popup -->
+<div class="popup-overlay" id="popup">
+<div class="popup-content">
+<button class="popup-close" id="popup-close">&times;</button>
+<h3 id="popup-title"></h3>
+<p id="popup-text"></p>
+</div>
+</div>
+
+<script>
+const reflections = {
+miting:{
+q1:"I learned that being a student leader is not easy, nor is taking the risk not scary, but eventually, you have to take a step forward for those who fear to.",
+q2:"Though I did not win the position that I desired, I improved my social circle and will serve the student body with compassion and kindness.",
+q3:"I was a candidate for treasurer and answered questions while delivering my speech.",
+q4:"I would teach it by sharing my experience and giving advice to others.",
+q5:"It introduces candidates to voters so they know who may be best for the position."
+},
+folk:{
+q1:"I learned that culture and history will never be forgotten no matter how many years pass.",
+q2:"I will spread awareness of how vibrant Filipino culture is.",
+q3:"I hosted the competition with my co-host Benj and helped make the event possible.",
+q4:"I would introduce the dances and demonstrate them to others.",
+q5:"It reminds us of the beauty and importance of Filipino culture."
+},
+street:{
+q1:"Composing dances is difficult and requires teamwork and cooperation.",
+q2:"I will apply teamwork in groupworks and collaborations.",
+q3:"I sang during the intermission and cheered for my friends.",
+q4:"I would explain my experience and show why teamwork is important.",
+q5:"It displays creativity and what people can achieve together."
+}
+};
+
+const questionTextMap = {
+q1:"What is the most important thing I learned?",
+q2:"How can I apply it in real life?",
+q3:"Did I actively participate? How?",
+q4:"How would I teach this?",
+q5:"Why is this event important?"
+};
+
+document.querySelectorAll(".question-btn").forEach(button=>{
+button.addEventListener("click",()=>{
+const eventId = button.dataset.event;
+const questionId = button.dataset.q;
+document.getElementById("popup-title").textContent = questionTextMap[questionId];
+document.getElementById("popup-text").textContent = reflections[eventId][questionId];
+document.getElementById("popup").classList.add("active");
+});
+});
+
+document.getElementById("popup-close").onclick = ()=>document.getElementById("popup").classList.remove("active");
+
+document.getElementById("popup").onclick = e => {
+if(e.target===document.getElementById("popup")) document.getElementById("popup").classList.remove("active");
+};
+</script>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Quarter</title>
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffe6f7,#f0e6ff,#e6fff9);
+font-family:Poppins;
+}
+
+h1{
+margin-bottom:40px;
+color:#555;
+text-shadow:0 0 10px white;
+}
+
+button{
+padding:20px 40px;
+margin:20px;
+font-size:25px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:rgba(255,255,255,0.6);
+box-shadow:0 0 20px #fff;
+animation:float 4s ease-in-out infinite;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:
+0 0 25px white,
+0 0 40px #ffb6ff;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Choose a Quarter</h1>
+
+<a href="3RD.html">
+<button style="background:#fff1a8;">3rd Quarter</button>
+</a>
+
+<a href="4TH.html">
+<button style="background:#c6ffd0;">4th Quarter</button>
+</a>
+
+<iframe 
+src="https://open.spotify.com/embed/playlist/64XM6k3U0sMx7p19yppTZz"
+width="288"
+height="192"
+style="
+border-radius:12px;
+border:none;
+outline:none;
+position:fixed;
+bottom:20px;
+right:20px;"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</body>
+</html>
